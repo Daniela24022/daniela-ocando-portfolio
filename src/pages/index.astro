@@ -1,11 +1,123 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Reemplaza con tu nombre de usuario exacto de GitHub
+const GITHUB_USERNAME = "Daniela24022";
+
+// Consulta la API de GitHub para obtener tus repositorios públicos
+let repos = [];
+try {
+  const res = await fetch(
+    `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`,
+  );
+  if (res.ok) {
+    repos = await res.json();
+  }
+} catch (e) {
+  console.error(e);
+}
 ---
 
 <Layout>
-	<Welcome />
+  <main class="max-w-4xl mx-auto px-6 py-12 space-y-16">
+    <!-- Hero / Presentación -->
+    <section class="space-y-4">
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">
+        Daniela Ocando
+      </h1>
+      <p class="text-xl text-slate-400 font-medium">
+        Estudiante de Bases de Datos II | Desarrolladora Web & Consultora SAP MM
+      </p>
+      <p class="text-slate-300 leading-relaxed max-w-2xl">
+        Portafolio desarrollado con Astro y Tailwind CSS, sincronizado con mi
+        perfil de GitHub.
+      </p>
+      <div class="pt-2">
+        <a
+          href={`https://github.com/${GITHUB_USERNAME}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-lg transition-colors"
+        >
+          Ver Perfil en GitHub
+        </a>
+      </div>
+    </section>
+
+    <!-- Repositorios desde GitHub API -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-white border-b border-slate-800 pb-2">
+        Mis Repositorios en GitHub
+      </h2>
+
+      {
+        repos.length > 0 ? (
+          <div class="grid gap-6 md:grid-cols-2">
+            {repos.map((repo: any) => (
+              <a
+                href={repo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p-6 bg-slate-900 hover:border-slate-700 border border-slate-800 rounded-xl space-y-3 transition-colors block"
+              >
+                <h3 class="text-xl font-semibold text-white flex items-center justify-between">
+                  <span>{repo.name}</span>
+                  <span class="text-xs bg-slate-800 text-slate-400 px-2 py-1 rounded">
+                    ⭐ {repo.stargazers_count}
+                  </span>
+                </h3>
+                <p class="text-slate-400 text-sm line-clamp-2">
+                  {repo.description || "Sin descripción disponible."}
+                </p>
+                {repo.language && (
+                  <div class="pt-2">
+                    <span class="text-xs bg-indigo-950 text-indigo-300 px-2.5 py-1 rounded-full border border-indigo-800">
+                      {repo.language}
+                    </span>
+                  </div>
+                )}
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="text-slate-400">
+            Cargando repositorios o no se encontraron repositorios públicos.
+          </p>
+        )
+      }
+    </section>
+
+    <!-- Habilidades Tecnológicas -->
+    <section class="space-y-4">
+      <h2 class="text-2xl font-bold text-white border-b border-slate-800 pb-2">
+        Tecnologías & Enfoque
+      </h2>
+      <div class="flex flex-wrap gap-2">
+        <span
+          class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-md border border-slate-700"
+          >Astro</span
+        >
+        <span
+          class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-md border border-slate-700"
+          >Tailwind CSS</span
+        >
+        <span
+          class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-md border border-slate-700"
+          >Bases de Datos & SQL</span
+        >
+        <span
+          class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-md border border-slate-700"
+          >JavaScript / TypeScript</span
+        >
+        <span
+          class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-md border border-slate-700"
+          >SAP MM</span
+        >
+        <span
+          class="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-md border border-slate-700"
+          >Git & GitHub</span
+        >
+      </div>
+    </section>
+  </main>
 </Layout>
